@@ -29,6 +29,7 @@ type Client struct {
 	searchMissing bool
 	addMonitored  bool
 	skipAnime     bool
+	tag           string
 
 	apiURL     string
 	apiHeaders map[string]string
@@ -81,6 +82,7 @@ func New(c nabarr.PvrConfig, mode string, m *media.Client, cc *cache.Client) (*C
 		searchMissing: util.BoolOrDefault(c.Options.SearchMissing, true),
 		addMonitored:  util.BoolOrDefault(c.Options.AddMonitored, true),
 		skipAnime:     util.BoolOrDefault(c.Options.SkipAnime, true),
+		tag:           c.Tag,
 
 		cache:             cc,
 		cacheTempDuration: c.CacheDuration,

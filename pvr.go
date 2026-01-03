@@ -23,6 +23,7 @@ type PvrConfig struct {
 	} `yaml:"options"`
 	Filters       PvrFilters    `yaml:"filters"`
 	CacheDuration time.Duration `yaml:"cache_duration"`
+	Tag           string        `yaml:"tag,omitempty"`
 	Verbosity     string        `yaml:"verbosity,omitempty"`
 }
 
@@ -40,6 +41,7 @@ type PvrOptions struct {
 
 	AddMonitored  bool
 	SearchMissing bool
+	Tag           string
 }
 
 func BuildPvrOptions(opts ...PvrOption) (*PvrOptions, error) {
@@ -67,5 +69,11 @@ func WithAddMonitored(monitored bool) PvrOption {
 func WithSearchMissing(missing bool) PvrOption {
 	return func(opts *PvrOptions) {
 		opts.SearchMissing = missing
+	}
+}
+
+func WithTag(tag string) PvrOption {
+	return func(opts *PvrOptions) {
+		opts.Tag = tag
 	}
 }
