@@ -229,6 +229,9 @@ func (c *Client) queueProcessor(tail state.ShutdownTail) {
 				nabarr.WithAddMonitored(c.addMonitored),
 				nabarr.WithSearchMissing(c.searchMissing),
 			}
+			if c.tag != "" {
+				opts = append(opts, nabarr.WithTag(c.tag))
+			}
 
 			if err := c.AddMediaItem(mediaItem, opts...); err != nil {
 				c.log.Error().
